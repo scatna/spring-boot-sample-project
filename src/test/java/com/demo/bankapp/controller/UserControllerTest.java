@@ -1,4 +1,6 @@
 package com.demo.bankapp.controller;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
+import org.junit.jupiter.api.extension.ExtendWith;
 
 import static org.hamcrest.Matchers.equalTo;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -7,12 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Pattern;
 
-import org.junit.ClassRule;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
-import org.junit.runners.Parameterized.Parameters;
+import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 import static org.hamcrest.collection.IsCollectionWithSize.hasSize;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -32,15 +29,11 @@ import com.demo.bankapp.service.abstractions.IUserService;
 import com.demo.bankapp.service.abstractions.IWealthService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-@RunWith(Parameterized.class)
-@WebMvcTest(value = UserController.class, secure = false)
+@ExtendWith(SpringExtension.class)
+@WebMvcTest(UserController.class)
 public class UserControllerTest {
 	
-	@ClassRule
-	public static final SpringClassRule SPRING_CLASS_RULE = new SpringClassRule();
 
-	@Rule
-	public final SpringMethodRule springMethodRule = new SpringMethodRule();
 	
 	@MockBean
 	private IUserService userService;
@@ -57,17 +50,6 @@ public class UserControllerTest {
 		this.request = request;
 	}
 	
-	@Parameters
-	public static List<CreateUserRequest> data() {
-		CreateUserRequest request1 = new CreateUserRequest();
-		CreateUserRequest request2 = new CreateUserRequest();
-		request2.setUsername("");
-		CreateUserRequest request3 = new CreateUserRequest();
-		request3.setUsername("Mert");
-		CreateUserRequest request4 = new CreateUserRequest();
-		request4.setUsername("Mert");
-		request4.setPassword("");
-		CreateUserRequest request5 = new CreateUserRequest();
 		request5.setUsername("Mert");
 		request5.setPassword("mert123");
 		CreateUserRequest request6 = new CreateUserRequest();

@@ -1,4 +1,6 @@
 package com.demo.bankapp.controller;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
+import org.junit.jupiter.api.extension.ExtendWith;
 
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.collection.IsCollectionWithSize.hasSize;
@@ -9,12 +11,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
-import org.junit.ClassRule;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
-import org.junit.runners.Parameterized.Parameters;
+import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
@@ -36,15 +33,9 @@ import com.demo.bankapp.service.abstractions.IUserService;
 import com.demo.bankapp.service.abstractions.IWealthService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-@RunWith(Parameterized.class)
-@WebMvcTest(value = TransactionController.class, secure = false)
+@ExtendWith(SpringExtension.class)
+@WebMvcTest(TransactionController.class)
 public class TransactionControllerTest {
-
-	@ClassRule
-	public static final SpringClassRule SPRING_CLASS_RULE = new SpringClassRule();
-
-	@Rule
-	public final SpringMethodRule springMethodRule = new SpringMethodRule();
 
 	@MockBean
 	private IUserService userService;
@@ -66,17 +57,6 @@ public class TransactionControllerTest {
 		this.fatbuRequest = fatbuRequest;
 	}
 
-	@Parameters
-	public static Collection<Object[]> data() {
-		
-		Collection<Object[]> params = new ArrayList<>();
-		
-		CreateTransactionRequest request2 = new CreateTransactionRequest();
-		CreateTransactionRequest request3 = new CreateTransactionRequest();
-		request3.setUsername("Mert");
-		CreateTransactionRequest request4 = new CreateTransactionRequest();
-		request4.setUsername("Mert");
-		request4.setCurrency("TRY");
 		CreateTransactionRequest request5 = new CreateTransactionRequest();
 		request5.setUsername("Mert");
 		request5.setCurrency("EUR");

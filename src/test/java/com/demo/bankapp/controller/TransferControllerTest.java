@@ -1,4 +1,6 @@
 package com.demo.bankapp.controller;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
+import org.junit.jupiter.api.extension.ExtendWith;
 
 import static org.hamcrest.Matchers.equalTo;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -9,12 +11,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.junit.ClassRule;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
-import org.junit.runners.Parameterized.Parameters;
+import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
@@ -36,15 +33,11 @@ import com.demo.bankapp.service.abstractions.IWealthService;
 import com.demo.bankapp.service.concretions.TransferService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-@RunWith(Parameterized.class)
-@WebMvcTest(value = TransferController.class, secure = false)
+@ExtendWith(SpringExtension.class)
+@WebMvcTest(TransferController.class)
 public class TransferControllerTest {
 	
-	@ClassRule
-	public static final SpringClassRule SPRING_CLASS_RULE = new SpringClassRule();
 
-	@Rule
-	public final SpringMethodRule springMethodRule = new SpringMethodRule();
 	
 	@MockBean
 	private TransferService transferService;
@@ -67,17 +60,6 @@ public class TransferControllerTest {
 		this.request = request;
 	}
 	
-	@Parameters
-	public static List<CreateTransferRequest> data() {
-		CreateTransferRequest request1 = new CreateTransferRequest();
-		CreateTransferRequest request2 = new CreateTransferRequest();
-		request2.setCurrency("");
-		CreateTransferRequest request3 = new CreateTransferRequest();
-		request3.setCurrency("USD");
-		CreateTransferRequest request4 = new CreateTransferRequest();
-		request4.setCurrency("USD");
-		request4.setSenderUsername("");
-		CreateTransferRequest request5 = new CreateTransferRequest();
 		request5.setCurrency("USD");
 		request5.setSenderUsername("Mert");
 		CreateTransferRequest request6 = new CreateTransferRequest();

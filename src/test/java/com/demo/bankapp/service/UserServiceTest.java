@@ -1,13 +1,14 @@
 package com.demo.bankapp.service;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
+import org.junit.jupiter.api.extension.ExtendWith;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -18,7 +19,7 @@ import com.demo.bankapp.model.User;
 import com.demo.bankapp.repository.UserRepository;
 import com.demo.bankapp.service.concretions.UserService;
 
-@RunWith(SpringJUnit4ClassRunner.class)
+@ExtendWith(SpringExtension.class)
 public class UserServiceTest {
 
 	@MockBean
@@ -29,7 +30,7 @@ public class UserServiceTest {
 
 	private UserService service;
 
-	@Before
+	@BeforeEach
 	public void setUp() {
 		service = new UserService(repository, passwordEncoder);
 	}
