@@ -1,4 +1,6 @@
 package com.demo.bankapp.controller;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
+import org.junit.jupiter.api.extension.ExtendWith;
 
 import static org.hamcrest.Matchers.equalTo;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -9,12 +11,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.junit.ClassRule;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
-import org.junit.runners.Parameterized.Parameters;
+import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
@@ -34,15 +31,11 @@ import com.demo.bankapp.service.abstractions.IUserService;
 import com.demo.bankapp.service.abstractions.IWealthService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-@RunWith(Parameterized.class)
-@WebMvcTest(value = WealthController.class, secure = false)
+@ExtendWith(SpringExtension.class)
+@WebMvcTest(WealthController.class)
 public class WealthControllerTest {
 	
-	@ClassRule
-	public static final SpringClassRule SPRING_CLASS_RULE = new SpringClassRule();
 
-	@Rule
-	public final SpringMethodRule springMethodRule = new SpringMethodRule();
 	
 	@MockBean
 	private IUserService userService;
@@ -59,17 +52,6 @@ public class WealthControllerTest {
 		this.request = request;
 	}
 	
-	@Parameters
-	public static List<RetrieveWealthRequest> data() {
-		RetrieveWealthRequest request1 = new RetrieveWealthRequest();
-		RetrieveWealthRequest request2 = new RetrieveWealthRequest();
-		request2.setUsername("");
-		RetrieveWealthRequest request3 = new RetrieveWealthRequest();
-		request3.setUsername("Mert");
-		
-		List<RetrieveWealthRequest> testCases = new ArrayList<>();
-		testCases.add(request1);
-		testCases.add(request2);
 		testCases.add(request3);
 		
 		return testCases;

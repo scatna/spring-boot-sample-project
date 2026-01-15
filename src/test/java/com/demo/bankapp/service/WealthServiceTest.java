@@ -1,13 +1,14 @@
 package com.demo.bankapp.service;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
+import org.junit.jupiter.api.extension.ExtendWith;
 
 import java.math.BigDecimal;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.test.context.junit4.SpringJUnit4ClassRunner;
@@ -18,7 +19,7 @@ import com.demo.bankapp.model.Wealth;
 import com.demo.bankapp.repository.WealthRepository;
 import com.demo.bankapp.service.concretions.WealthService;
 
-@RunWith(SpringJUnit4ClassRunner.class)
+@ExtendWith(SpringExtension.class)
 public class WealthServiceTest {
 
 	@MockBean
@@ -29,7 +30,7 @@ public class WealthServiceTest {
 	private Wealth mockedWealth;
 	private Long mockedUserId;
 
-	@Before
+	@BeforeEach
 	public void setUp() {
 		service = new WealthService(repository);
 
