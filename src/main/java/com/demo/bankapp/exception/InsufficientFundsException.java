@@ -1,7 +1,10 @@
 package com.demo.bankapp.exception;
 
+import java.io.Serial;
+
 public class InsufficientFundsException extends RuntimeException {
 
+	@Serial
 	private static final long serialVersionUID = 8435355771655372975L;
 
 	public InsufficientFundsException() {
